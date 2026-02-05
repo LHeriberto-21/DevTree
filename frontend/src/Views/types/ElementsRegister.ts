@@ -10,6 +10,7 @@ export type PropsElements = {
 
 export type ProfileForm = Pick<User, 'handle' | 'description'>
 
+// de igual manera, pero un poco mas enredeso. Andamos aprendiendo con la practica :D
 export type RegisterForm = {
     name: string
     email: string
@@ -18,6 +19,7 @@ export type RegisterForm = {
     password_confirmation: string
 }
 
+// Type de trabajo en conexiones de back y front
 export type User = {
     __id: string,
     handle: string,
@@ -27,7 +29,7 @@ export type User = {
     image: string
 }
 
-
+// Elementos de mapeo por componentes
 export const ElementsRegister: PropsElements[] = [
     {
         id: 1,
@@ -65,3 +67,14 @@ export const ElementsRegister: PropsElements[] = [
         description: "Repite tu contraseña"
     },
 ]
+
+// Manejo de links
+export type SocialNetworks = {
+    id: number,
+    name: string,
+    url: string, 
+    enabled: boolean
+}
+
+// Omitimos los atributos que no vamos a usar para algunos casos
+export type DevTreeLink = Pick<SocialNetworks, 'name' | 'url' | 'enabled'>

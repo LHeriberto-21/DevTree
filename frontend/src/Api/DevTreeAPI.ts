@@ -33,8 +33,9 @@ export async function uploadeImage(file: File) {
     let formData = new FormData()
     formData.append('file', file)
     try {
-        const data = await api.post('/user/image', formData)
-        return data
+        // Tipado para sacar directamente "image" de data. Destructuring
+        const {data: {image}}: {data: {image: string}} = await api.post('/user/image', formData)
+        return image
         
     } catch (error) {
         if(isAxiosError(error) && error.response){
