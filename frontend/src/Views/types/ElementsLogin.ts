@@ -13,9 +13,7 @@ export type LoginForm= {
     email: string,
     password: string
 }
-export type UpdateProfileResponse = {
-    message: string
-}
+
 
 export const ElementsLogin: ElementsLoginProps[] = [
     {

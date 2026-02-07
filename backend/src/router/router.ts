@@ -24,9 +24,9 @@ router.post('/auth/login',
 )
 
 router.get('/user', authenticate, getUser)
+
 router.patch('/user',
       body('handle').notEmpty().withMessage('el handle no debe de ir vacío'),
-      body('description').notEmpty().withMessage('La description no puede ir vacía'),
       handleInputErrors,
       authenticate,
       updateProfile

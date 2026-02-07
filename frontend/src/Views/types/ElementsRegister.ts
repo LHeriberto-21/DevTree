@@ -26,7 +26,8 @@ export type User = {
     name: string,
     email: string,
     description: string,
-    image: string
+    image: string,
+    links: string
 }
 
 // Elementos de mapeo por componentes

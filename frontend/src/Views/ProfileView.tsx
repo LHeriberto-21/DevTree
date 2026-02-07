@@ -24,7 +24,7 @@ export default function ProfileView() {
             toast.error(error.message)
         },
         onSuccess: (data) => {
-            toast.success(data!.message)
+            toast.success(data)
             queryClient.invalidateQueries({queryKey: ['user']})
         }
     })
@@ -54,7 +54,10 @@ export default function ProfileView() {
 
 
     const handleUserProfileForm = async (formData: ProfileForm) => {
-        await updateProfileMutation.mutate(formData)
+        const user: User = queryClient.getQueryData(['user'])!
+        user.description = formData.description
+        user.handle = formData.handle
+        await updateProfileMutation.mutate(user)
     }
     return (
         <form
