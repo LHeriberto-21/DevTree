@@ -1,7 +1,7 @@
 import { isAxiosError } from 'axios'
 import { Fragment } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import Button from '../components/GUI/Button'
 import ErrorMessage from '../components/GUI/ErrorMessage'
@@ -11,11 +11,14 @@ import { api } from '../Config/Axios'
 import { ElementsRegister, type RegisterForm } from './types/ElementsRegister'
 
 export default function RegisterView() {
-    
+    const location = useLocation()
+    const navigate = useNavigate()
+
+
     const initialValues: RegisterForm = {
         name:'',
         email: '',
-        handle: '',
+        handle: location?.state?.handle || '',
         password: '',
         password_confirmation: ''
     }
@@ -30,6 +33,7 @@ export default function RegisterView() {
                 richColors: true
             })
             reset()
+            navigate('/auth/login')
         } catch (error){
             if(isAxiosError(error)) {
                 toast.error(error.response?.data.error, {

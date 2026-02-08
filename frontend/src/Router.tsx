@@ -5,6 +5,9 @@ import LinkTreeView from './Views/LinkTreeView'
 import LoginView from './Views/LoginView'
 import ProfileView from './Views/ProfileView'
 import RegisterView from './Views/RegisterView'
+import HandleView from './Views/HandleView'
+import NotFoundView from './Views/NotFoundView'
+import HomeView from './Views/HomeView'
 
 export default function Router() {
     return (
@@ -12,8 +15,6 @@ export default function Router() {
             <BrowserRouter>
                 <Routes>
                     <Route element={<AuthLayouts/>}>
-                        {/* ruta provisional */}
-                        <Route path='/' element={<LoginView/>} /> 
                         <Route path='/auth/login' element={<LoginView/>} />
                         <Route path='/auth/register' element={<RegisterView/>} />
                     </Route>
@@ -22,6 +23,17 @@ export default function Router() {
                         {/* automaticamente coloca /admin/profile. Es como links o rutas anidadas */}
                         <Route index={true} element={<LinkTreeView/>}/>
                         <Route path='profile' element={<ProfileView/>}/> 
+                    </Route>
+
+                    <Route path='/:handle' element={<AuthLayouts/>}>
+                        <Route element={<HandleView/>} index={true}/>
+                    </Route>
+
+                    <Route path='/' element={<HomeView />}/>
+                    
+                    <Route path={'/404'} element={<AuthLayouts/>}>
+                        <Route element={<NotFoundView/>} index={true} />
+
                     </Route>
                 </Routes>
             </BrowserRouter>

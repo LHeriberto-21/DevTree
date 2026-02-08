@@ -1,6 +1,6 @@
 import { isAxiosError } from "axios";
 import { api } from "../Config/Axios";
-import type {  User } from "../Views/types/ElementsRegister";
+import type {  User, UserHandle } from "../Views/types/ElementsRegister";
 
 export async function getUser(){
 
@@ -37,6 +37,34 @@ export async function uploadeImage(file: File) {
         
     } catch (error) {
         if(isAxiosError(error) && error.response){
+            throw new Error(error.response.data.error)
+        }
+    }
+}
+
+export async function getUserByHandle(handle: string) {
+    try {
+
+        const url = `/${handle}`
+        const { data } = await api<UserHandle>(url)
+        return data
+
+    } catch (error) {
+        if (isAxiosError(error) && error.response) {
+            throw new Error(error.response.data.error)
+        }
+    }
+}
+
+export async function searByHandle(handle: string) {
+    try {
+        const { data } = await api.post<string>('/search', {
+            handle 
+        })
+        return data
+
+    } catch (error) {
+        if (isAxiosError(error) && error.response) {
             throw new Error(error.response.data.error)
         }
     }
