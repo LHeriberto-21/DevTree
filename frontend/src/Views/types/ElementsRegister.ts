@@ -8,8 +8,6 @@ export type PropsElements = {
     description: string
 }
 
-export type ProfileForm = Pick<User, 'handle' | 'description'>
-
 // de igual manera, pero un poco mas enredeso. Andamos aprendiendo con la practica :D
 export type RegisterForm = {
     name: string
@@ -29,6 +27,8 @@ export type User = {
     image: string,
     links: string
 }
+
+export type ProfileForm = Pick<User, 'handle' | 'description'>
 
 // Elementos de mapeo por componentes
 export const ElementsRegister: PropsElements[] = [

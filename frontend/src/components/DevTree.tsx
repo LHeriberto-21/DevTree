@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import type { SocialNetworks, User } from "../Views/types/ElementsRegister";
 import { useEffect, useState } from "react";
 import DevTreeLink from "./DevTreeLink";
+import { useQueryClient } from "@tanstack/react-query";
 
 type DevTreeProps = {
     data: User
@@ -18,15 +19,30 @@ export default function DevTree({data}: DevTreeProps) {
         setEnabledLinks(JSON.parse(data.links).filter((item: SocialNetworks) => item.enabled))
     }, [data])
 
-    const handleDragEnd = (e: DragEndEvent) => {
-        console.log(e.active.id)
-        console.log(e.over)
+    const queryClient  = useQueryClient()
 
+    const handleDragEnd = (e: DragEndEvent) => {
+        const {active, over} = e
+
+        if(over && over.id){
+            const prevIndex = enabledLinks.findIndex(link => link.id === active.id)
+            const newIndex = enabledLinks.findIndex(link => link.id === over.id)
+            const order = arrayMove(enabledLinks, prevIndex, newIndex)
+            setEnabledLinks(order)
+
+            const disabledLinks: SocialNetworks[] = JSON.parse(data.links).filter((item: SocialNetworks) => !item.enabled)
+            const links = order.concat(disabledLinks)
+            
+            queryClient.setQueryData(['user'], (prevData: User) => {
+                return {
+                    ...prevData,
+                    links: JSON.stringify(links)
+                }
+            })
+        }
     }
 
-
-    console.log(enabledLinks)
-    if(data )return (
+    return (
         <>
             <header className="bg-slate-800 py-5">
                 <div className="mx-auto max-w-5xl flex flex-col md:flex-row items-center md:justify-between">
@@ -82,7 +98,7 @@ export default function DevTree({data}: DevTreeProps) {
                                         strategy={verticalListSortingStrategy}
                                     >
                                         {enabledLinks.map(link => (
-                                            <DevTreeLink 
+                                            <DevTreeLink
                                                 key={link.name}
                                                 link={link}
                                             />
@@ -90,7 +106,6 @@ export default function DevTree({data}: DevTreeProps) {
                                     </SortableContext>
                                 </div>
                             </DndContext>
-
 
                         </div>
                     </div>

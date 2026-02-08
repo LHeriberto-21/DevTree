@@ -8,7 +8,7 @@ export default function AuthLayouts() {
                     <img src='/logo.svg' alt='logotipo ' />
 
                     <div className=' py-5'>
-                        <Outlet></Outlet>
+                        <Outlet/>
                     </div>
                 </div>
             </div>

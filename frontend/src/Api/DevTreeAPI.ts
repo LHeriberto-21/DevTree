@@ -1,6 +1,6 @@
 import { isAxiosError } from "axios";
 import { api } from "../Config/Axios";
-import type {  ProfileForm, User } from "../Views/types/ElementsRegister";
+import type {  User } from "../Views/types/ElementsRegister";
 
 export async function getUser(){
 
@@ -19,7 +19,6 @@ export async function updateProfile(formData: User){
         const { data } = await api.patch<string>('/user', formData)
         return data
     } catch (error: any){
-        console.log(error)
         if(isAxiosError(error) && error.response){
             throw new Error(error.response.data.error)
         }

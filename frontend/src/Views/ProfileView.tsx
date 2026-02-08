@@ -1,9 +1,9 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
-import ErrorMessage from '../components/GUI/ErrorMessage'
-import { useQueryClient, useMutation } from '@tanstack/react-query'
-import type { ProfileForm, User } from './types/ElementsRegister'
-import { updateProfile, uploadeImage } from '../Api/DevTreeAPI'
 import { toast } from 'sonner'
+import { updateProfile, uploadeImage } from '../Api/DevTreeAPI'
+import ErrorMessage from '../components/GUI/ErrorMessage'
+import type { ProfileForm, User } from './types/ElementsRegister'
 
 
 export default function ProfileView() {
@@ -23,9 +23,15 @@ export default function ProfileView() {
         onError: (error) => {
             toast.error(error.message)
         },
-        onSuccess: (data) => {
+        onSuccess: (data, variables) => {
             toast.success(data)
-            queryClient.invalidateQueries({queryKey: ['user']})
+            queryClient.setQueryData(['user'], (prevData: User) => {
+                return {
+                    ...prevData,
+                    handle: variables.handle,
+                    description: variables.description
+                }
+            })
         }
     })
 
@@ -35,7 +41,6 @@ export default function ProfileView() {
             toast.error(error.message)
         },
         onSuccess: (data) => {
-            console.log(data)
             queryClient.setQueryData(['user'], (prevData: User) => {
                 return {
                     ...prevData,
@@ -45,20 +50,22 @@ export default function ProfileView() {
         }
     })
 
-
     const handleChange = async (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
         if(e.target.files){
             uploadImageMutation.mutate(e.target.files[0])
         }
     }
 
-
-    const handleUserProfileForm = async (formData: ProfileForm) => {
+    const handleUserProfileForm = (formData: ProfileForm) => {
         const user: User = queryClient.getQueryData(['user'])!
-        user.description = formData.description
-        user.handle = formData.handle
-        await updateProfileMutation.mutate(user)
+        const updatedUser = {
+            ...user,
+            handle: formData.handle,
+            description: formData.description
+        }
+        updateProfileMutation.mutate(updatedUser)
     }
+
     return (
         <form
             className="bg-white p-10 rounded-lg space-y-5"
@@ -106,7 +113,7 @@ export default function ProfileView() {
                 <input
                     id="image"
                     type="file"
-                    name="handle"
+                    name="image"
                     className="border-none bg-slate-100 rounded-lg p-2"
                     accept="image/*"
                     onChange={handleChange}

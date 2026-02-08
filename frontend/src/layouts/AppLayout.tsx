@@ -1,11 +1,9 @@
 import {  Navigate } from "react-router-dom";
-
 import { useQuery } from '@tanstack/react-query'
 import { getUser } from "../Api/DevTreeAPI";
 import DevTree from "../components/DevTree";
 
 export default function AppLayout() {
-
     const { data, isLoading, isError} = useQuery({
         queryFn: getUser,
         queryKey: ['user'],

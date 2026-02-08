@@ -3,12 +3,11 @@ import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { Fragment } from 'react/jsx-runtime'
 import { toast } from 'sonner'
-import Button from '../components/Button'
+import Button from '../components/GUI/Button'
 import ErrorMessage from '../components/GUI/ErrorMessage'
 import Input from '../components/GUI/Input'
 import Label from '../components/GUI/Label'
 import { ElementsLogin, type LoginForm } from './types/ElementsLogin'
-
 import { api } from '../Config/Axios'
 
 export default function LoginView() {
