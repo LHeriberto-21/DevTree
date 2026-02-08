@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { body } from 'express-validator';
-import { createAcount, getUser, login, updateProfile, uploadeImage } from '../Handlers';
+import { createAcount, getUser, getUserByHandle, login, searhByHandle, updateProfile, uploadeImage } from '../Handlers';
 import { handleInputErrors } from '../Middleware/Validation';
 import { authenticate } from '../Middleware/Auth';
 const router = Router()
@@ -35,6 +35,16 @@ router.patch('/user',
 router.post('/user/image',
       authenticate,
       uploadeImage
+)
+
+router.get('/:handle',
+      getUserByHandle
+)
+
+router.post('/search', 
+      body('handle').notEmpty().withMessage('El handle no puede ir vacío'),
+      handleInputErrors, 
+      searhByHandle
 )
 
 export default router;
