@@ -8,6 +8,7 @@ export interface UserInterface extends Document {
       password: string
       description: string
       image: string
+      links: string
 }
 
 const UserSchema = new Schema  ({
@@ -27,7 +28,8 @@ const UserSchema = new Schema  ({
             type: String,
             require: true,
             trim: true,
-            unique: true
+            unique: true,
+            lowercase: true
       },
       password:  {
             type: String,
@@ -41,6 +43,10 @@ const UserSchema = new Schema  ({
       image: {
             type: String,
             default: ''
+      },
+      links: {
+            type: String,
+            default: '[]'
       }
 });
 

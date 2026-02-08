@@ -7,7 +7,7 @@ export function isValidUrl(url: string) {
         new URL(url)
         return true
     } catch (error: any){
-
+        return false
     }
 }
 

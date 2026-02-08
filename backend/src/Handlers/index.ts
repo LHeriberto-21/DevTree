@@ -1,4 +1,4 @@
-import { request, type Request, type Response } from 'express'
+import { type Request, type Response } from 'express'
 import formidable from 'formidable'
 import {v4 as uuid} from 'uuid'
 import slug from 'slug'
@@ -6,6 +6,7 @@ import { User } from "../models/UserModels"
 import { checkPassword, hashPassword } from '../Utils/Auth'
 import { generateJWT } from '../Utils/JWT'
 import cloudinary from '../config/Cloudinary'
+import { validationResult } from 'express-validator'
 
 export const createAcount = async (req: Request, res: Response) => {
       try {
@@ -34,7 +35,13 @@ export const createAcount = async (req: Request, res: Response) => {
 
 export const login = async (req: Request, res: Response) => {
       try {
-            
+            // manejo de errores
+            let errors = validationResult(req)
+            if (!errors.isEmpty()) {
+                  return res.status(400).json({ errors: errors.array() })
+            }
+
+            // si el usuario existe
             const { email, password } = req.body
             const user = await User.findOne({email})
             if(!user){
@@ -60,7 +67,7 @@ export const getUser = async (req: Request, res: Response) => {
 
 export const updateProfile = async (req: Request, res: Response) => {
       try{
-            const { description } = req.body
+            const { description, links } = req.body
             
             const handle = slug(req.body.handle, '')
             const handleExist = await User.findOne({handle})
@@ -72,9 +79,10 @@ export const updateProfile = async (req: Request, res: Response) => {
             // Actualizar al perfil del usuario
             req.user!.description = description
             req.user!.handle = handle
+            req.user!.links = links
 
             await req.user!.save()
-            res.status(201).json({message: "Descripicion actualizada!"})
+            res.send('Perfil Actualizado Correctamente')
 
       } catch (e){
             const error = new Error('Ocurrió algun error...')
@@ -97,7 +105,7 @@ export const uploadeImage = async (req: Request, res: Response) => {
                               }
                               if(result){
                                     req.user!.image = result.secure_url
-                                    await req.user?.save()
+                                    await req.user!.save()
                                     res.json({image: result.secure_url})
                               }
                         })
